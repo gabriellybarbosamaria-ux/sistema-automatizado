@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Automatizado em Guadalupe-PI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #123b64;
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+main {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0001;
+}
+
+h2 {
+    color: #123b64;
+}
+
+textarea {
+    width: 100%;
+    height: 140px;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: #1765a5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #104875;
+}
+
+#resultado {
+    margin-top: 20px;
+    padding: 15px;
+    background: #eff6ff;
+    border-radius: 8px;
+    display: none;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sistema Automatizado em Guadalupe-PI</h1>
+    <p>Informação responsável e combate às notícias falsas</p>
+</header>
+
+<main>
+    <h2>Verificação de informações</h2>
+
+    <p>
+        Digite uma notícia ou informação que deseja verificar:
+    </p>
+
+    <textarea id="informacao"
+    placeholder="Cole aqui a notícia ou informação..."></textarea>
+
+    <button onclick="verificar()">
+        Analisar informação
+    </button>
+
+    <div id="resultado" aria-live="polite"></div>
+</main>
+
+<footer>
+    Projeto acadêmico de combate à desinformação.
+    <br>
+    Guadalupe - Piauí
+</footer>
+
+<script>
+function verificar() {
+    const texto = document.getElementById("informacao").value.trim();
+    const resultado = document.getElementById("resultado");
+
+    resultado.style.display = "block";
+
+    if (texto.length < 10) {
+        resultado.innerHTML =
+        "Digite uma informação com pelo menos 10 caracteres.";
+        return;
+    }
+
+    resultado.innerHTML =
+    "<strong>Informação recebida!</strong><br><br>" +
+    "A análise foi solicitada, mas este protótipo ainda não " +
+    "possui integração com fontes de checagem. " +
+    "Portanto, não é possível classificá-la como verdadeira " +
+    "ou falsa automaticamente.<br><br>" +
+    "Recomendação: consulte fontes oficiais e veículos " +
+    "de comunicação confiáveis antes de compartilhar.";
+}
+</script>
+
+</body>
+</html>
